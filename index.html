@@ -111,9 +111,49 @@
   .sound { position:fixed; top:12px; right:12px; z-index:7 }
   .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0) }
 
+
+  /* layout: card on the left, info panel on the right once opened */
+  body.opened { overflow-y:auto }
+  .wrap { position:relative; z-index:2; display:flex; align-items:center; justify-content:center; gap:0; min-height:100svh; transition:gap .8s ease }
+  .wrap .stage { flex:0 0 auto; width:100vw; transition:width .9s cubic-bezier(.2,.8,.2,1) }
+  .info { flex:0 0 auto; width:0; opacity:0; overflow:hidden; transform:translateX(30px);
+    transition:width .9s cubic-bezier(.2,.8,.2,1), opacity .7s ease .3s, transform .9s cubic-bezier(.2,.8,.2,1) .2s }
+  body.opened .info { opacity:1; transform:none }
+  .panel { width:min(400px, 92vw); padding:22px 20px 20px; border-radius:16px; color:var(--cream);
+    background:linear-gradient(160deg, color-mix(in srgb, var(--red) 92%, #000), color-mix(in srgb, var(--red) 70%, #000));
+    border:1.5px solid color-mix(in srgb, var(--gold) 70%, transparent);
+    box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 0 6px color-mix(in srgb, var(--gold) 14%, transparent) }
+  .panel h2 { font:600 22px/1.2 "Mukta", sans-serif; color:var(--gold); text-align:center; letter-spacing:.3px }
+  .panel .when { text-align:center; margin-top:6px; font-size:15px; line-height:1.45; color:color-mix(in srgb, var(--cream) 90%, transparent) }
+  .panel .when b { color:var(--cream); font-weight:600 }
+  .orn { display:block; margin:10px auto 14px; width:140px; height:12px }
+  .count { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px }
+  .unit { text-align:center; padding:10px 4px 8px; border-radius:10px; background:rgba(0,0,0,.22); border:1px solid color-mix(in srgb, var(--gold) 45%, transparent) }
+  .unit .n { display:block; font:600 30px/1 "Mukta", sans-serif; color:var(--gold); font-variant-numeric:tabular-nums }
+  .unit .l { display:block; margin-top:5px; font-size:13px; color:color-mix(in srgb, var(--cream) 85%, transparent) }
+  .done { display:none; text-align:center; font:600 20px/1.3 "Mukta", sans-serif; color:var(--gold); padding:12px 0 }
+  .venue { margin-top:18px; text-align:center; font-size:15px; line-height:1.4 }
+  .venue b { display:block; font-size:17px; color:var(--cream) }
+  .map { margin-top:10px; border-radius:12px; overflow:hidden; border:1.5px solid color-mix(in srgb, var(--gold) 60%, transparent); background:#e9e2d0; height:230px }
+  .map iframe { display:block; width:100%; height:100%; border:0 }
+  .dir { display:flex; width:100%; justify-content:center; margin-top:12px; text-decoration:none; font-size:16px; padding:13px 20px }
+  @media (min-width: 900px) {
+    body.opened .wrap { gap:40px }
+    body.opened .wrap .stage { width:calc(var(--pageW) + 40px) }
+    body.opened .info { width:400px }
+    body.opened .nav { left:calc(50% - 220px) }
+  }
+  @media (max-width: 899px) {
+    .wrap { flex-direction:column }
+    body.opened .info { width:100%; display:flex; justify-content:center; padding:0 0 110px }
+    .info { height:0 } body.opened .info { height:auto }
+    .more { position:fixed; left:12px; top:12px; z-index:7; padding:10px 16px }
+  }
+  @media (min-width: 900px) { .more { display:none } }
+
   @media (prefers-reduced-motion: reduce) {
     .petal, #nameCard, .glint, .pulse { animation:none }
-    .leaf, #redCover, #inner { transition-duration:.01s !important; transition-delay:0s !important }
+    .leaf, #redCover, #inner, .info, .wrap .stage { transition-duration:.01s !important; transition-delay:0s !important }
   }
 </style>
 </head>
@@ -123,6 +163,7 @@
 
 <button class="btn ghost round sound" id="sound" aria-label="Sound on" title="Sound">🔈</button>
 
+<div class="wrap">
 <main class="stage">
   <!-- inner pages (under everything) -->
   <div class="slot" id="inner" aria-hidden="true">
@@ -147,6 +188,27 @@
   </div>
 </main>
 
+<aside class="info" id="info" aria-label="Wedding details">
+  <div class="panel">
+    <h2>शुभ-विवाह · ओम र रोजिशा</h2>
+    <p class="when"><b>मंगलबार, २०८३ मंसिर २२ गते</b><br>Tuesday, 8 December 2026 · साँझ ५:३० बजे</p>
+    <svg class="orn" viewBox="0 0 140 12" aria-hidden="true"><path d="M0 6h52M88 6h52" stroke="#E2B33C" stroke-width="1.5"/><circle cx="70" cy="6" r="4" fill="#E2B33C"/><circle cx="58" cy="6" r="2" fill="#E2B33C"/><circle cx="82" cy="6" r="2" fill="#E2B33C"/></svg>
+    <div class="count" id="count" role="timer" aria-live="off">
+      <div class="unit"><span class="n" id="cd-d">–</span><span class="l">दिन</span></div>
+      <div class="unit"><span class="n" id="cd-h">–</span><span class="l">घण्टा</span></div>
+      <div class="unit"><span class="n" id="cd-m">–</span><span class="l">मिनेट</span></div>
+      <div class="unit"><span class="n" id="cd-s">–</span><span class="l">सेकेन्ड</span></div>
+    </div>
+    <p class="done" id="cd-done"></p>
+    <p class="venue"><b>गोल्डेन दरबार ब्याङ्क्वेट</b>मित्रपार्क, चावहिल, काठमाडौं</p>
+    <div class="map"><iframe title="Map: Golden Durbar Banquet, Chabahil" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Golden%20Durbar%20Banquet%2C%20Jaya%20Bageshwori%20Road%2C%20Kathmandu&amp;ll=27.7116382,85.3440875&amp;z=16&amp;output=embed"></iframe></div>
+    <a class="btn dir" target="_blank" rel="noopener"
+      href="https://www.google.com/maps/dir/?api=1&amp;destination=Golden+Durbar+Banquet%2C+Kathmandu&amp;destination_place_id=ChIJU5fKU3cZ6zkRG8Q159v0Kh8">📍 Get Directions · बाटो हेर्नुहोस्</a>
+  </div>
+</aside>
+</div>
+
 <div class="hint" id="hint"><button class="btn pulse" id="openBtn">✉ निमन्त्रणा खोल्नुहोस्</button></div>
 
 <nav class="nav" id="nav" aria-label="Pages">
@@ -155,6 +217,7 @@
   <button class="btn ghost round" id="next" aria-label="Next page">›</button>
   <button class="btn ghost" id="replay" aria-label="Replay">↺</button>
 </nav>
+<a class="btn more" id="more" href="#info" style="display:none">📍 नक्सा</a>
 
 <script>
 (() => {
@@ -231,6 +294,28 @@
   }
   sBtn.addEventListener('click', () => setSound(!soundOn));
 
+
+  // countdown to Tuesday 8 December 2026, 5:30 pm Nepal time (UTC+05:45)
+  const WEDDING = Date.UTC(2026, 11, 8, 11, 45, 0);
+  const dev = (n, w) => String(n).padStart(w || 2, '0').replace(/[0-9]/g, (d) => '०१२३४५६७८९'[d]);
+  function tick() {
+    let ms = WEDDING - Date.now();
+    if (ms <= 0) {
+      document.getElementById('count').style.display = 'none';
+      const done = document.getElementById('cd-done'); done.style.display = 'block';
+      done.textContent = ms > -8 * 3600e3 ? 'आज शुभ विवाह! पाल्नुहोस्।' : 'शुभ विवाह सम्पन्न भयो। धन्यवाद!';
+      return;
+    }
+    const s = Math.floor(ms / 1000);
+    document.getElementById('cd-d').textContent = dev(Math.floor(s / 86400), 1);
+    document.getElementById('cd-h').textContent = dev(Math.floor(s / 3600) % 24);
+    document.getElementById('cd-m').textContent = dev(Math.floor(s / 60) % 60);
+    document.getElementById('cd-s').textContent = dev(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+  const more = document.getElementById('more');
+  more.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('info').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   function open() {
@@ -251,6 +336,7 @@
       chimes([880, 740, 587, 740, 880, 1175]);
     }, 3400);
     later(() => { nav.classList.add('shown'); stage = 2; }, 4800);
+    later(() => { document.body.classList.add('opened'); if (innerWidth < 900) more.style.display = 'inline-flex'; }, 4200);
   }
   card.addEventListener('click', open);
   card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
@@ -277,6 +363,7 @@
     red.classList.remove('open', 'shown'); $('#redSheen').classList.remove('run');
     card.classList.remove('open'); card.removeAttribute('aria-hidden'); card.tabIndex = 0;
     hint.classList.remove('hide');
+    document.body.classList.remove('opened'); more.style.display = 'none'; window.scrollTo(0, 0);
     stage = 0;
   });
 })();
