@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="शुभ-विवाह निमन्त्रणा – श्री ओम राउत र सुश्री रोजिशा थापा">
+<meta property="og:title" content="शुभ-विवाह निमन्त्रणा – ओम र रोजिशा">
+<meta property="og:image" content="cover-red.webp">
+<title>शुभ-विवाह निमन्त्रणा – ओम र रोजिशा</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:#14206E; --deep:#0A1240; --red:#B5121B; --cream:#FFF6E6; --gold:#E2B33C;
+    --cardW:min(90vw, calc(78svh * 0.66));
+    --pageW:min(92vw, calc(80svh * 0.56));
+  }
+  * { box-sizing:border-box; margin:0; padding:0 }
+  html, body { height:100%; }
+  body {
+    min-height:100svh; overflow:hidden; font-family:"Mukta", system-ui, sans-serif; color:var(--cream);
+    background:
+      radial-gradient(120% 80% at 50% 40%, color-mix(in srgb, var(--blue) 85%, var(--gold)) 0%, var(--blue) 50%, var(--deep) 100%);
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* woven gold buti on the blue cloth */
+  body::before {
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg transform='translate(40 40)' fill='%23E2B33C'%3E%3Cellipse rx='3.5' ry='9' cy='-9'/%3E%3Cellipse rx='3.5' ry='9' cy='-9' transform='rotate(60)'/%3E%3Cellipse rx='3.5' ry='9' cy='-9' transform='rotate(120)'/%3E%3Cellipse rx='3.5' ry='9' cy='-9' transform='rotate(180)'/%3E%3Cellipse rx='3.5' ry='9' cy='-9' transform='rotate(240)'/%3E%3Cellipse rx='3.5' ry='9' cy='-9' transform='rotate(300)'/%3E%3Ccircle r='3.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  body::after { content:""; position:fixed; inset:0; pointer-events:none; background:radial-gradient(95% 80% at 50% 50%, transparent 55%, rgba(0,0,0,.5)); }
+
+  /* petals */
+  .petals { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1 }
+  .petal { position:absolute; top:-40px; width:16px; height:22px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:linear-gradient(160deg, #F2C24A, #E0862A); opacity:.9; animation:fall linear infinite }
+  .petal.rose { background:linear-gradient(160deg, #E0464E, var(--red)) }
+  @keyframes fall {
+    0% { transform:translate3d(0,-5vh,0) rotate(0deg) }
+    25% { transform:translate3d(30px,25vh,0) rotate(90deg) }
+    50% { transform:translate3d(-20px,55vh,0) rotate(200deg) }
+    75% { transform:translate3d(25px,80vh,0) rotate(280deg) }
+    100% { transform:translate3d(-10px,110vh,0) rotate(360deg) }
+  }
+
+  .stage { position:relative; height:100svh; display:grid; place-items:center; perspective:2400px; z-index:2 }
+  .slot { grid-area:1/1; position:relative }
+
+  .sheet { position:relative; border-radius:8px; overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.35); backface-visibility:hidden }
+  .sheet img { display:block; width:100%; height:100%; object-fit:cover; user-select:none; -webkit-user-drag:none }
+  .shade { position:absolute; inset:0; background:#000; opacity:0; transition:opacity 1.3s ease; pointer-events:none }
+  .sheen { position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light;
+    background:linear-gradient(105deg, transparent 38%, rgba(255,246,230,.75) 50%, transparent 62%); background-size:300% 100%; background-position:120% 0 }
+  .sheen.run { animation:sheen 1.8s ease-in-out forwards }
+  @keyframes sheen { to { background-position:-20% 0 } }
+
+  /* the two covers turn open from their left edge */
+  .leaf { transform-origin:left center; transition:transform 1.5s cubic-bezier(.6,.05,.3,1), opacity .25s linear 1.25s }
+  .leaf.open { transform:translateX(-4%) rotateY(-105deg); opacity:0; pointer-events:none }
+  .leaf.open .shade { opacity:.55 }
+
+  /* name card */
+  #nameCard { width:var(--cardW); aspect-ratio:652/988; cursor:pointer; z-index:3; animation:float 5s ease-in-out infinite }
+  #nameCard.open { animation:none }
+  @keyframes float { 50% { translate:0 -6px } }
+  .nameField {
+    position:absolute; left:6%; width:88%; top:83%; height:6.4%;
+    display:flex; align-items:flex-end; justify-content:center; text-align:center; pointer-events:none;
+    font-family:"Kalam", "Mukta", cursive; font-weight:700; color:var(--red);
+    font-size:calc(var(--cardW) * 0.062); line-height:1.1; padding:0 4px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .glint { position:absolute; left:6%; width:88%; height:3px; top:88.6%; border-radius:2px; pointer-events:none;
+    background:linear-gradient(90deg, transparent, var(--gold) 45%, #fff3c4 50%, var(--gold) 55%, transparent); background-size:250% 100%;
+    animation:glint 3s ease-in-out infinite; opacity:.85 }
+  @keyframes glint { 0% { background-position:120% 0 } 60%,100% { background-position:-30% 0 } }
+
+  /* red cover */
+  #redCover { width:var(--cardW); aspect-ratio:646/992; z-index:2; opacity:0; transition:transform 1.5s cubic-bezier(.6,.05,.3,1), opacity .5s ease }
+  #redCover.shown { opacity:1 }
+  #redCover.open { opacity:0; transition:transform 1.5s cubic-bezier(.6,.05,.3,1), opacity .25s linear 1.25s }
+
+  /* inner pages */
+  #inner { z-index:1; opacity:0; transform:scale(.96); transition:opacity .9s ease, transform 1.2s cubic-bezier(.2,.8,.2,1); pointer-events:none }
+  #inner.shown { opacity:1; transform:none; pointer-events:auto }
+  .pages { width:var(--pageW); aspect-ratio:800/1428; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:8px;
+    box-shadow:0 30px 60px rgba(0,0,0,.55), 0 6px 14px rgba(0,0,0,.35); scrollbar-width:none; overscroll-behavior-x:contain }
+  .pages::-webkit-scrollbar { display:none }
+  .page { flex:0 0 100%; min-width:0; scroll-snap-align:center; position:relative }
+  .page img { display:block; width:100%; height:100%; object-fit:cover }
+  .page .shade { opacity:.5 }
+  #inner.shown .page .shade { opacity:0 }
+
+  /* controls */
+  .hint { position:fixed; left:50%; bottom:max(16px, 3svh); transform:translateX(-50%); z-index:6;
+    display:flex; gap:10px; align-items:center; transition:opacity .5s ease }
+  .hint.hide { opacity:0; pointer-events:none }
+  .btn { font:600 15px/1 "Mukta", system-ui, sans-serif; color:var(--blue); background:var(--gold); border:0; border-radius:999px;
+    padding:12px 20px; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.35); display:inline-flex; gap:8px; align-items:center }
+  .btn.ghost { background:rgba(255,246,230,.12); color:var(--cream); border:1px solid rgba(226,179,60,.6); box-shadow:none }
+  .btn:focus-visible { outline:3px solid var(--cream); outline-offset:2px }
+  .pulse { animation:pulse 2s ease-in-out infinite }
+  @keyframes pulse { 50% { transform:scale(1.05) } }
+  .nav { position:fixed; left:50%; bottom:max(14px, 2.5svh); transform:translateX(-50%); z-index:6; display:flex; gap:10px; align-items:center;
+    opacity:0; pointer-events:none; transition:opacity .6s ease .4s }
+  .nav.shown { opacity:1; pointer-events:auto }
+  .dots { display:flex; gap:7px; padding:0 4px }
+  .dot { width:9px; height:9px; border-radius:50%; background:rgba(255,246,230,.35); border:0; padding:0; cursor:pointer }
+  .dot.on { background:var(--gold) }
+  .round { width:44px; height:44px; padding:0; justify-content:center; font-size:20px }
+  .sound { position:fixed; top:12px; right:12px; z-index:7 }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0) }
+
+  @media (prefers-reduced-motion: reduce) {
+    .petal, #nameCard, .glint, .pulse { animation:none }
+    .leaf, #redCover, #inner { transition-duration:.01s !important; transition-delay:0s !important }
+  }
+</style>
+</head>
+<body>
+<div class="petals" aria-hidden="true"></div>
+<audio id="music" src="wedding-music.mp3" loop preload="auto"></audio>
+
+<button class="btn ghost round sound" id="sound" aria-label="Sound on" title="Sound">🔈</button>
+
+<main class="stage">
+  <!-- inner pages (under everything) -->
+  <div class="slot" id="inner" aria-hidden="true">
+    <div class="pages" id="pages" tabindex="0" aria-label="Invitation pages">
+      <section class="page" aria-label="Main invitation"><img src="page-right.webp" alt="शुभ-विवाह निमन्त्रणा: श्री ओम राउत र सुश्री रोजिशा थापा"><div class="shade"></div></section>
+      <section class="page" aria-label="Programme"><img src="page-left.webp" alt="बैवाहिक कार्यक्रम: प्रीतिभोज, २०८३ मंसिर २२ गते मंगलबार, साँझ ५:३० बजे, गोल्डेन दरबार ब्याङ्क्वेट, मित्रपार्क, चावहिल"><div class="shade"></div></section>
+    </div>
+  </div>
+
+  <!-- red Ganesh cover -->
+  <div class="slot sheet leaf" id="redCover" aria-hidden="true">
+    <img src="cover-red.webp" alt="">
+    <div class="shade"></div><div class="sheen" id="redSheen"></div>
+  </div>
+
+  <!-- the name card -->
+  <div class="slot sheet leaf" id="nameCard" role="button" tabindex="0" aria-label="Open the invitation">
+    <img src="card-name.webp" alt="शुभ-विवाह निमन्त्रणा, श्रीमान/श्रीमती/सुश्री">
+    <div class="glint" id="glint"></div>
+    <div class="nameField" id="guest" aria-live="polite"></div>
+    <div class="shade"></div><div class="sheen run"></div>
+  </div>
+</main>
+
+<div class="hint" id="hint"><button class="btn pulse" id="openBtn">✉ निमन्त्रणा खोल्नुहोस्</button></div>
+
+<nav class="nav" id="nav" aria-label="Pages">
+  <button class="btn ghost round" id="prev" aria-label="Previous page">‹</button>
+  <div class="dots"><button class="dot on" aria-label="Page 1"></button><button class="dot" aria-label="Page 2"></button></div>
+  <button class="btn ghost round" id="next" aria-label="Next page">›</button>
+  <button class="btn ghost" id="replay" aria-label="Replay">↺</button>
+</nav>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const card = $('#nameCard'), red = $('#redCover'), inner = $('#inner'), pages = $('#pages');
+  const guest = $('#guest'), hint = $('#hint'), nav = $('#nav'), dots = [...document.querySelectorAll('.dot')];
+  let stage = 0, timers = [];
+
+  // the guest's name comes from the link: ?name=Ram-Sharma (or #Ram-Sharma) shows "Ram Sharma". It cannot be typed on the page.
+  function readGuest() {
+    let h = '';
+    try { const q = new URLSearchParams(location.search); h = q.get('name') || q.get('to') || q.get('guest') || ''; } catch (e) {}
+    if (!h) { h = (location.hash || '').slice(1); try { h = decodeURIComponent(h); } catch (e) {} }
+    const name = h.replace(/[-_+]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40)
+      .replace(/\b([a-z])/g, (m) => m.toUpperCase());
+    guest.textContent = name;
+    card.setAttribute('aria-label', name ? 'Open the invitation for ' + name : 'Open the invitation');
+  }
+  readGuest();
+  window.addEventListener('hashchange', readGuest);
+
+  // petals
+  const box = $('.petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal' + (i % 3 === 0 ? ' rose' : '');
+    const s = 0.6 + Math.random() * 0.9;
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.width = (16 * s) + 'px'; p.style.height = (22 * s) + 'px';
+    p.style.animationDuration = (9 + Math.random() * 9) + 's';
+    p.style.animationDelay = (-Math.random() * 18) + 's';
+    p.style.opacity = 0.5 + Math.random() * 0.45;
+    box.appendChild(p);
+  }
+
+  // a soft bell, made in the browser
+  let ac = null, soundOn = false;
+  const sBtn = $('#sound');
+  function bell(freq, when, vol) {
+    if (!ac || !soundOn) return;
+    const t = ac.currentTime + when;
+    [1, 2.76, 5.4].forEach((m, i) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = freq * m;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol / (i + 1), t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2 - i * 0.5);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 2.5);
+    });
+  }
+  function chimes(notes) { notes.forEach((n, i) => bell(n, i * 0.16, 0.07)); }
+  function ensureAudio() {
+    try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; }
+  }
+  const music = $('#music');
+  let fadeT = null;
+  function fadeTo(v, ms) {
+    clearInterval(fadeT);
+    const from = music.volume, t0 = performance.now();
+    fadeT = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / ms);
+      music.volume = from + (v - from) * k;
+      if (k >= 1) { clearInterval(fadeT); if (v === 0) music.pause(); }
+    }, 40);
+  }
+  function startMusic() {
+    music.volume = 0;
+    const p = music.play(); if (p && p.catch) p.catch(() => {});
+    fadeTo(0.7, 2500);
+  }
+  function setSound(on) {
+    soundOn = on;
+    sBtn.textContent = on ? '🔊' : '🔈'; sBtn.setAttribute('aria-label', on ? 'Sound off' : 'Sound on');
+    if (on) { ensureAudio(); startMusic(); } else { fadeTo(0, 500); }
+  }
+  sBtn.addEventListener('click', () => setSound(!soundOn));
+
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  function open() {
+    if (stage !== 0) return;
+    stage = 1;
+    if (!soundOn) setSound(true);
+    hint.classList.add('hide');
+    red.classList.add('shown');
+    card.classList.add('open');
+    card.setAttribute('aria-hidden', 'true'); card.tabIndex = -1;
+    chimes([587, 740, 880, 1175]);
+    // the red cover shows, the light runs over it
+    later(() => { $('#redSheen').classList.add('run'); bell(440, 0, 0.1); }, 1300);
+    // then it opens by itself onto the main page
+    later(() => {
+      inner.classList.add('shown'); inner.removeAttribute('aria-hidden');
+      red.classList.add('open');
+      chimes([880, 740, 587, 740, 880, 1175]);
+    }, 3400);
+    later(() => { nav.classList.add('shown'); stage = 2; }, 4800);
+  }
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  $('#openBtn').addEventListener('click', open);
+
+  // page carousel
+  const go = (i) => pages.scrollTo({ left: i * pages.clientWidth, behavior: 'smooth' });
+  const cur = () => Math.round(pages.scrollLeft / pages.clientWidth);
+  pages.addEventListener('scroll', () => { const i = cur(); dots.forEach((d, k) => d.classList.toggle('on', k === i)); }, { passive: true });
+  $('#prev').addEventListener('click', () => go(Math.max(0, cur() - 1)));
+  $('#next').addEventListener('click', () => go(Math.min(1, cur() + 1)));
+  dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  document.addEventListener('keydown', (e) => {
+    if (stage !== 2) return;
+    if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(0);
+  });
+
+  // replay from the name card
+  $('#replay').addEventListener('click', () => {
+    timers.forEach(clearTimeout); timers = [];
+    nav.classList.remove('shown');
+    inner.classList.remove('shown'); inner.setAttribute('aria-hidden', 'true');
+    pages.scrollTo({ left: 0 });
+    red.classList.remove('open', 'shown'); $('#redSheen').classList.remove('run');
+    card.classList.remove('open'); card.removeAttribute('aria-hidden'); card.tabIndex = 0;
+    hint.classList.remove('hide');
+    stage = 0;
+  });
+})();
+</script>
+</body>
+</html>
